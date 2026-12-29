@@ -14,9 +14,12 @@ auth = HTTPBasicAuth(USER, TOKEN)
 
 
 def get(endpoint, params=None):
-    return requests.get(
+    response = requests.get(
         base_url + project_path + "/" + endpoint, params=params, auth=auth
-    ).json()
+    )
+    if not response.ok:
+        raise Exception(f"Jira returned {response.status_code}: {response.text}")
+    return response.json()
 
 
 def post(endpoint, body):
