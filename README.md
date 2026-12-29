@@ -29,7 +29,7 @@ jobs:
   jira-release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v7
       - uses: Medsien/release-to-jira@main
         with:
           jira_server: 'https://company.atlassian.net'

@@ -20,7 +20,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: Get or create Github release
       shell: bash
       working-directory: ${{ github.action_path }}
